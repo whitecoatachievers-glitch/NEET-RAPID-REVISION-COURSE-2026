@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Sanath Waquar | Whitecoat Achievers - NEET 2026 Strategy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --medical-blue: #0ea5e9;
+            --deep-navy: #0f172a;
+            --gold-accent: #f59e0b;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+            background-color: #fafafa;
+        }
+        .serif-font { font-family: 'Playfair Display', serif; }
+        
+        /* Advanced Backgrounds */
+        .hero-mesh {
+            background-color: #0f172a;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(14, 165, 233, 0.2) 0, transparent 50%), 
+                radial-gradient(at 100% 100%, rgba(30, 58, 138, 0.3) 0, transparent 50%),
+                radial-gradient(at 50% 50%, rgba(15, 23, 42, 1) 0, transparent 100%);
+        }
+
+        /* Reveal Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Staggered Children */
+        .stagger-reveal > * {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .stagger-reveal.active > * {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .stagger-reveal.active > *:nth-child(1) { transition-delay: 0.1s; }
+        .stagger-reveal.active > *:nth-child(2) { transition-delay: 0.2s; }
+        .stagger-reveal.active > *:nth-child(3) { transition-delay: 0.3s; }
+        .stagger-reveal.active > *:nth-child(4) { transition-delay: 0.4s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0); }
+            50% { transform: translateY(-15px) rotate(1deg); }
+        }
+        .floating { animation: float 6s ease-in-out infinite; }
+
+        /* Glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glass-light {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        /* Perspective Cards */
+        .perspective-card {
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+        }
+        .perspective-card:hover {
+            transform: translateY(-10px) rotateX(5deg) rotateY(2deg);
+        }
+
+        /* Custom UI Components */
+        .badge-live {
+            background: linear-gradient(90deg, #ef4444, #b91c1c);
+            animation: pulse-red 2s infinite;
+        }
+        @keyframes pulse-red {
+            0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+
+        .cta-gradient {
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            transition: all 0.3s ease;
+        }
+        .cta-gradient:hover {
+            background: linear-gradient(135deg, #60a5fa 0%, #2563eb 100%);
+            box-shadow: 0 20px 40px -10px rgba(59, 130, 246, 0.5);
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            .hero-title { font-size: 3rem; line-height: 1.1; }
+            .roadmap-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body class="text-slate-900 overflow-x-hidden">
+
+    <!-- Mobile Navigation Overlay -->
+    <div id="mobile-nav" class="fixed inset-0 bg-slate-950 z-[200] hidden flex flex-col items-center justify-center space-y-10 text-white">
+        <button onclick="toggleMenu()" class="absolute top-8 right-8 text-white text-4xl">&times;</button>
+        <div class="flex flex-col items-center space-y-8 uppercase tracking-[0.3em] font-black text-sm">
+            <a href="#about" onclick="toggleMenu()" class="hover:text-blue-400 transition-colors">Dr. Sanath's Vision</a>
+            <a href="#science" onclick="toggleMenu()" class="hover:text-blue-400 transition-colors">The Science</a>
+            <a href="#roadmap" onclick="toggleMenu()" class="hover:text-blue-400 transition-colors">The 15-Day Plan</a>
+            <a href="#batches" onclick="toggleMenu()" class="hover:text-blue-400 transition-colors">Batches</a>
+        </div>
+        <a href="https://wa.me/917002481990" class="bg-blue-600 px-12 py-4 rounded-2xl font-black uppercase text-xs">Direct WhatsApp</a>
+    </div>
+
+    <!-- Sticky Mobile CTA -->
+    <div class="fixed bottom-0 left-0 right-0 z-[150] p-4 md:hidden">
+        <div class="glass-light p-3 rounded-[2.5rem] shadow-2xl flex gap-3 border-t border-white">
+            <a href="https://wa.me/917002481990?text=I%20want%20to%20join%20Dr.%20Sanath's%20Offline%20Batch" class="flex-1 bg-slate-900 text-white text-center py-5 rounded-[1.8rem] font-black text-[10px] uppercase tracking-widest shadow-lg">Offline Elite</a>
+            <a href="https://classplusapp.com/w/whitecoat-achievers-bxjnby/wlp/course-bxjnby-1773777068187" class="flex-1 bg-blue-600 text-white text-center py-5 rounded-[1.8rem] font-black text-[10px] uppercase tracking-widest shadow-lg">Online Blitz</a>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-[100] transition-all duration-500 px-6 py-6" id="main-nav">
+        <div class="max-w-7xl mx-auto glass-light rounded-[2.5rem] px-8 h-20 md:h-24 flex items-center justify-between border border-white shadow-2xl">
+            <div class="flex items-center gap-4">
+                <div class="w-12 h-12 bg-gradient-to-br from-blue-700 to-blue-500 rounded-2xl flex items-center justify-center shadow-lg transform rotate-6">
+                    <span class="text-white font-black text-2xl italic">W</span>
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-lg md:text-2xl font-black tracking-tighter uppercase leading-none">Whitecoat <span class="text-blue-600">Achievers</span></span>
+                    <span class="text-[9px] md:text-[11px] font-bold text-slate-500 uppercase tracking-[0.3em] mt-1">Lead Mentor: Dr. Sanath Waquar</span>
+                </div>
+            </div>
+            
+            <div class="hidden lg:flex items-center gap-12 font-bold text-[11px] uppercase tracking-[0.25em] text-slate-600">
+                <a href="#about" class="hover:text-blue-600 transition-colors">The Mentor</a>
+                <a href="#science" class="hover:text-blue-600 transition-colors">Methodology</a>
+                <a href="#roadmap" class="hover:text-blue-600 transition-colors">Plan</a>
+                <a href="#batches" class="hover:text-blue-600 transition-colors">Batches</a>
+                <a href="https://clpcarroll.page.link/7ksT" class="text-blue-600 hover:text-blue-800 transition-colors border-b-2 border-blue-600/30">Download App</a>
+                <a href="https://wa.me/917002481990" class="bg-slate-950 text-white px-8 py-4 rounded-2xl hover:bg-blue-600 transition-all shadow-xl shadow-slate-200">Book A Seat</a>
+            </div>
+
+            <button onclick="toggleMenu()" class="lg:hidden text-slate-900 p-2">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-mesh min-h-screen pt-40 pb-20 px-6 flex items-center relative overflow-hidden">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-20 items-center relative z-10">
+            <div class="reveal active">
+                <div class="inline-flex items-center gap-3 bg-blue-500/10 border border-blue-400/20 px-6 py-3 rounded-full text-blue-300 text-[11px] font-black uppercase tracking-[0.4em] mb-10 shadow-2xl">
+                    <span class="badge-live w-3 h-3 rounded-full"></span>
+                    NEET 2026 Strategy • March 18 Launch
+                </div>
+                <h1 class="hero-title text-5xl md:text-8xl font-black text-white leading-[1.05] mb-10">
+                    The <span class="text-gradient-gold serif-font italic">Doctor's</span> <br>
+                    Blueprint for <br>
+                    <span class="text-blue-400">Average</span> Students.
+                </h1>
+                <p class="text-xl md:text-3xl text-blue-100/60 max-w-2xl mb-14 font-light leading-relaxed">
+                    "I don't teach to the Top 1%. I build doctors out of the remaining 99%." <br>
+                    <span class="text-white font-bold italic block mt-4">— Dr. Sanath Waquar</span>
+                </p>
+                <div class="flex flex-col sm:flex-row gap-6">
+                    <a href="#batches" class="cta-gradient text-white px-12 py-7 rounded-[2rem] font-black text-center transition-all uppercase tracking-[0.2em] text-xs shadow-2xl">Start Your Mission</a>
+                    <a href="#science" class="glass text-white px-12 py-7 rounded-[2rem] font-black text-center border border-white/20 hover:bg-white/10 transition-all uppercase tracking-[0.2em] text-xs">Scientific Method</a>
+                </div>
+                
+                <div class="mt-20 flex flex-wrap items-center gap-8 text-white/40 border-t border-white/10 pt-10">
+                    <div class="flex items-center gap-4">
+                        <span class="text-4xl font-black text-white">500+</span>
+                        <span class="text-[10px] uppercase tracking-widest leading-tight">Lives <br> Mentored</span>
+                    </div>
+                    <div class="flex items-center gap-4 border-l border-white/10 pl-8">
+                        <span class="text-4xl font-black text-white">100%</span>
+                        <span class="text-[10px] uppercase tracking-widest leading-tight">App Tech <br> Resolved</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="relative hidden lg:block reveal active" style="transition-delay: 0.3s;">
+                <div class="floating relative z-10">
+                    <div class="absolute -inset-10 bg-blue-500/30 blur-[100px] rounded-full"></div>
+                    <!-- Dr. Sanath Avatar Placeholder Card -->
+                    <div class="w-full aspect-[3/4] bg-gradient-to-t from-blue-900 via-slate-900 to-slate-800 rounded-[5rem] border border-white/10 overflow-hidden relative shadow-2xl transform rotate-2">
+                        <div class="absolute inset-0 flex items-center justify-center opacity-20">
+                            <svg class="w-48 h-48 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                        </div>
+                        <div class="absolute bottom-12 left-12 right-12 glass p-10 rounded-[3rem] border-white/20">
+                            <div class="flex items-center gap-4 mb-4">
+                                <div class="w-12 h-1 bg-yellow-400"></div>
+                                <span class="text-yellow-400 text-xs font-black uppercase tracking-[0.3em]">Master Mentor</span>
+                            </div>
+                            <p class="text-white font-black text-4xl mb-2 serif-font italic">Dr. Sanath</p>
+                            <p class="text-blue-300 text-xs font-bold uppercase tracking-widest">Medical Learning Architect</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Interactive Floaters -->
+                <div class="absolute -top-10 -right-10 glass p-6 rounded-[2rem] shadow-2xl animate-bounce">
+                    <span class="text-green-400 font-black text-2xl">PYQ+</span>
+                    <span class="text-white/50 text-[10px] block font-bold uppercase mt-1">NTA Precision</span>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-white to-transparent"></div>
+    </section>
+
+    <!-- Mission Hook -->
+    <section class="py-32 px-6 bg-white reveal" id="about">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid lg:grid-cols-2 gap-20 items-center">
+                <div class="stagger-reveal">
+                    <h2 class="text-blue-600 font-black uppercase tracking-[0.5em] text-[10px] mb-6">The Founder's Letter</h2>
+                    <h3 class="text-4xl md:text-6xl font-black text-slate-900 leading-[1.1] mb-10">Why I created <br> Whitecoat Achievers.</h3>
+                    <p class="text-slate-500 text-lg md:text-xl leading-relaxed mb-8 font-light">
+                        "I spent years watching the 'Big Brands' focus only on students who were already toppers. The average student, the dropper, the one who feels ignored—they are the ones who actually need mentorship.
+                    </p>
+                    <p class="text-slate-900 text-xl font-bold italic mb-12 border-l-4 border-blue-600 pl-8">
+                        My mission is simple: To provide the highest quality medical prep strategy to the students everyone else forgot."
+                    </p>
+                    <div class="flex items-center gap-6">
+                        <div class="w-16 h-16 bg-blue-600 rounded-2xl flex items-center justify-center text-white font-black text-2xl shadow-xl">S</div>
+                        <div>
+                            <p class="font-black text-xl uppercase italic tracking-tighter">Dr. Sanath Waquar</p>
+                            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">MD & Chief Mentor</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-8">
+                    <div class="space-y-8">
+                        <div class="p-10 rounded-[3rem] bg-blue-50 border border-blue-100 shadow-xl perspective-card">
+                            <h4 class="text-4xl font-black text-blue-600 mb-2 italic">01</h4>
+                            <p class="font-bold text-slate-800 uppercase text-xs tracking-widest mb-4">Empathy First</p>
+                            <p class="text-slate-500 text-xs leading-relaxed">We understand the pain of the average student because we've been there.</p>
+                        </div>
+                        <div class="p-10 rounded-[3rem] bg-slate-950 text-white shadow-2xl perspective-card">
+                            <h4 class="text-4xl font-black text-yellow-400 mb-2 italic">02</h4>
+                            <p class="font-bold text-white uppercase text-xs tracking-widest mb-4">Direct Access</p>
+                            <p class="text-slate-400 text-xs leading-relaxed">No middle-men. No hired 'doubt solvers'. You talk to Dr. Sanath.</p>
+                        </div>
+                    </div>
+                    <div class="space-y-8 mt-12">
+                        <div class="p-10 rounded-[3rem] bg-slate-100 border border-slate-200 shadow-xl perspective-card">
+                            <h4 class="text-4xl font-black text-slate-900 mb-2 italic">03</h4>
+                            <p class="font-bold text-slate-800 uppercase text-xs tracking-widest mb-4">Quality Prep</p>
+                            <p class="text-slate-500 text-xs leading-relaxed">High-definition content designed for 2X retention.</p>
+                        </div>
+                        <div class="p-10 rounded-[3rem] bg-blue-600 text-white shadow-2xl perspective-card">
+                            <h4 class="text-4xl font-black text-white mb-2 italic">04</h4>
+                            <p class="font-bold text-white uppercase text-xs tracking-widest mb-4">Fixed Tech</p>
+                            <p class="text-blue-100 text-xs leading-relaxed">Our new App infrastructure is Tier-1 optimized.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Science Section -->
+    <section class="py-32 px-6 bg-slate-950 text-white overflow-hidden" id="science">
+        <div class="max-w-7xl mx-auto relative">
+            <div class="absolute -top-24 -right-24 w-96 h-96 bg-blue-600/20 rounded-full blur-[120px]"></div>
+            
+            <div class="text-center mb-24 reveal">
+                <h2 class="text-blue-400 font-bold uppercase tracking-[0.5em] text-[10px] mb-6">The Learning Science</h2>
+                <h3 class="text-4xl md:text-7xl font-black mb-10 serif-font italic">Why 'Marathons' Fail.</h3>
+                <p class="text-slate-400 max-w-2xl mx-auto text-lg md:text-xl font-light">
+                    Traditional coaching forces you into 12-hour sessions. Science proves your brain stops absorbing after 90 minutes. Here is how Dr. Sanath fixes it.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-8 stagger-reveal">
+                    <div class="flex gap-8 p-10 glass rounded-[3rem] group hover:bg-white/10 transition-all">
+                        <div class="w-16 h-16 bg-red-500/20 text-red-400 rounded-2xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        </div>
+                        <div>
+                            <h4 class="text-2xl font-black mb-2 uppercase italic tracking-tighter">The 45-Min Threshold</h4>
+                            <p class="text-slate-400 text-sm leading-relaxed">Dr. Sanath's lectures are exactly 30-45 minutes. We hit the dopamine baseline, ensuring 100% focused attention before the brain fatigues.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-8 p-10 glass rounded-[3rem] group hover:bg-white/10 transition-all">
+                        <div class="w-16 h-16 bg-blue-500/20 text-blue-400 rounded-2xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                        </div>
+                        <div>
+                            <h4 class="text-2xl font-black mb-2 uppercase italic tracking-tighter">High-Yield Scalpel</h4>
+                            <p class="text-slate-400 text-sm leading-relaxed">We focus strictly on the "Hot Zones" that NTA has targeted in the last 15 years of NEET/AIPMT.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-8 p-10 glass rounded-[3rem] group hover:bg-white/10 transition-all">
+                        <div class="w-16 h-16 bg-green-500/20 text-green-400 rounded-2xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                        </div>
+                        <div>
+                            <h4 class="text-2xl font-black mb-2 uppercase italic tracking-tighter">The 2X Speed Hack</h4>
+                            <p class="text-slate-400 text-sm leading-relaxed">Compressed lectures allow you to cover a chapter in under an hour. You can finish the entire biology & physics core in 15-20 days.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative reveal" style="transition-delay: 0.4s;">
+                    <div class="p-1 rounded-[4rem] bg-gradient-to-br from-blue-500 to-purple-600 shadow-2xl shadow-blue-500/20">
+                        <div class="bg-slate-900 rounded-[3.8rem] p-12">
+                            <h4 class="text-3xl font-black mb-8 text-center text-gradient-gold serif-font">The Blitz Results</h4>
+                            <div class="space-y-6">
+                                <div>
+                                    <div class="flex justify-between mb-2">
+                                        <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Retention Rate</span>
+                                        <span class="text-blue-400 font-bold">92%</span>
+                                    </div>
+                                    <div class="w-full bg-white/5 rounded-full h-2 overflow-hidden">
+                                        <div class="bg-blue-500 h-full w-[92%]"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between mb-2">
+                                        <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Syllabus Coverage</span>
+                                        <span class="text-yellow-400 font-bold">100% (High-Yield)</span>
+                                    </div>
+                                    <div class="w-full bg-white/5 rounded-full h-2 overflow-hidden">
+                                        <div class="bg-yellow-400 h-full w-full"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between mb-2">
+                                        <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400">PYQ Mastery</span>
+                                        <span class="text-green-400 font-bold">98%</span>
+                                    </div>
+                                    <div class="w-full bg-white/5 rounded-full h-2 overflow-hidden">
+                                        <div class="bg-green-500 h-full w-[98%]"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-12 p-6 bg-white/5 border border-white/10 rounded-3xl text-center">
+                                <p class="text-[10px] text-slate-400 uppercase tracking-widest leading-relaxed">
+                                    "Traditional coaching creates robots. We create strategists."
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Roadmap Timeline -->
+    <section class="py-32 px-6 bg-white overflow-hidden" id="roadmap">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-24 reveal">
+                <div>
+                    <h2 class="text-blue-600 font-black uppercase tracking-[0.5em] text-[10px] mb-6">Execution Plan</h2>
+                    <h3 class="text-4xl md:text-6xl font-black text-slate-900 leading-[1.1]">The 15-Day <br> High-Yield Roadmap.</h3>
+                </div>
+                <p class="text-slate-400 max-sm:mt-8 md:mt-0 font-bold uppercase text-[10px] tracking-widest leading-relaxed">
+                    Designed for droppers and Class 12 students who feel behind. Follow this day-by-day.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 roadmap-grid stagger-reveal">
+                <!-- Day 1-4 -->
+                <div class="p-10 rounded-[3rem] bg-slate-50 border border-slate-100 group hover:bg-slate-900 hover:text-white transition-all duration-500">
+                    <span class="block text-4xl font-black mb-6 italic group-hover:text-blue-400">01</span>
+                    <h4 class="text-xl font-black mb-4 uppercase tracking-tighter">Physics Core</h4>
+                    <p class="text-slate-500 text-sm leading-relaxed group-hover:text-slate-400">Modern Physics, Optics, and Current Electricity. High-weightage, high-retention.</p>
+                </div>
+                <!-- Day 5-10 -->
+                <div class="p-10 rounded-[3rem] bg-slate-50 border border-slate-100 group hover:bg-slate-900 hover:text-white transition-all duration-500">
+                    <span class="block text-4xl font-black mb-6 italic group-hover:text-blue-400">02</span>
+                    <h4 class="text-xl font-black mb-4 uppercase tracking-tighter">Bio Genetics</h4>
+                    <p class="text-slate-500 text-sm leading-relaxed group-hover:text-slate-400">Genetics & Evolution + Ecology. 25% of the total Bio questions solved here.</p>
+                </div>
+                <!-- Day 11-15 -->
+                <div class="p-10 rounded-[3rem] bg-slate-50 border border-slate-100 group hover:bg-slate-900 hover:text-white transition-all duration-500">
+                    <span class="block text-4xl font-black mb-6 italic group-hover:text-blue-400">03</span>
+                    <h4 class="text-xl font-black mb-4 uppercase tracking-tighter">Human Physio</h4>
+                    <p class="text-slate-500 text-sm leading-relaxed group-hover:text-slate-400">System-wise breakdown. Focus on functional mechanisms and NTA-favorites.</p>
+                </div>
+                <!-- Day 16-20 -->
+                <div class="p-10 rounded-[3rem] bg-blue-600 text-white shadow-2xl relative overflow-hidden">
+                    <div class="absolute -right-5 -top-5 w-24 h-24 bg-white/10 rounded-full blur-xl"></div>
+                    <span class="block text-4xl font-black mb-6 italic text-yellow-400">04</span>
+                    <h4 class="text-xl font-black mb-4 uppercase tracking-tighter">Final Drill</h4>
+                    <p class="text-blue-100 text-sm leading-relaxed">PYQ Marathons + Strategic Guessing (Scientific elimination techniques).</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing / Batches (Digital Brochure Feel) -->
+    <section class="py-32 px-6 bg-slate-50 relative" id="batches">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-24 reveal">
+                <h2 class="text-blue-600 font-bold uppercase tracking-[0.5em] text-[10px] mb-6">Exclusive Enrollment</h2>
+                <h3 class="text-4xl md:text-7xl font-black text-slate-950 mb-10 serif-font italic leading-none">Your Seat is <br> Waiting.</h3>
+                <p class="text-slate-500 max-w-2xl mx-auto text-lg font-light leading-relaxed">
+                    Choose between the high-energy Offline elite batch or the flexible Online blitz batch. Both personally supervised by Dr. Sanath.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-12">
+                <!-- Offline Elite -->
+                <div class="relative group reveal">
+                    <div class="absolute -inset-1 bg-gradient-to-r from-slate-900 to-slate-800 rounded-[5rem] blur opacity-25 group-hover:opacity-100 transition duration-1000"></div>
+                    <div class="relative bg-white border border-slate-100 rounded-[5rem] p-10 md:p-16 h-full flex flex-col shadow-2xl transition-all group-hover:translate-y-[-10px]">
+                        <div class="flex flex-col md:flex-row justify-between items-start gap-8 mb-14">
+                            <div class="space-y-4">
+                                <h4 class="text-4xl font-black text-slate-900 mb-2 italic uppercase tracking-tighter">Offline <span class="text-blue-600">Elite</span></h4>
+                                <div class="inline-flex items-center gap-3 bg-red-100 text-red-600 px-6 py-2 rounded-full text-[11px] font-black uppercase tracking-widest badge-live">
+                                    Only 20 Seats Available
+                                </div>
+                            </div>
+                            <div class="text-left md:text-right">
+                                <p class="text-[11px] font-bold text-slate-400 uppercase tracking-[0.4em] mb-2">The Investment</p>
+                                <p class="text-6xl font-black text-slate-950 italic tracking-tighter">₹4,999</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-blue-600 p-10 rounded-[3rem] mb-12 text-white relative overflow-hidden shadow-xl">
+                            <div class="absolute top-0 right-0 p-4 bg-yellow-400 text-blue-950 text-[11px] font-black uppercase tracking-widest rotate-12 translate-x-4 -translate-y-4">Risk Free</div>
+                            <h5 class="text-blue-200 font-black text-[11px] uppercase tracking-[0.3em] mb-4 italic">The Whitecoat Cashback Guarantee:</h5>
+                            <p class="text-sm leading-relaxed font-bold opacity-90 italic">
+                                "If you join our full year dropper course in 2027, this entire ₹4,999 is fully deductible. We are essentially giving you this revision for FREE if you commit to your future success with us."
+                            </p>
+                        </div>
+
+                        <div class="space-y-6 mb-16 flex-grow">
+                            <div class="flex items-start gap-6 group/item">
+                                <div class="w-8 h-8 bg-slate-950 rounded-full flex items-center justify-center text-white text-[12px] font-black flex-shrink-0 mt-1 transition-transform group-hover/item:scale-110">1</div>
+                                <p class="text-lg font-bold text-slate-800 leading-tight">Direct 1-on-1 Mentorship sessions with Dr. Sanath Waquar.</p>
+                            </div>
+                            <div class="flex items-start gap-6 group/item">
+                                <div class="w-8 h-8 bg-slate-950 rounded-full flex items-center justify-center text-white text-[12px] font-black flex-shrink-0 mt-1 transition-transform group-hover/item:scale-110">2</div>
+                                <p class="text-lg font-bold text-slate-800 leading-tight">Elite Doubt Clearing Zone (Zero wait time policy).</p>
+                            </div>
+                            <div class="flex items-start gap-6 group/item">
+                                <div class="w-8 h-8 bg-slate-950 rounded-full flex items-center justify-center text-white text-[12px] font-black flex-shrink-0 mt-1 transition-transform group-hover/item:scale-110">3</div>
+                                <p class="text-lg font-bold text-slate-800 leading-tight">Hardcopy Premium Workbook & Formula Sheets.</p>
+                            </div>
+                        </div>
+
+                        <a href="https://wa.me/917002481990?text=I%20want%20to%20reserve%20a%20seat%20for%20the%20Offline%20Elite%20Batch." 
+                           class="block w-full text-center bg-slate-950 text-white font-black py-7 rounded-[2.5rem] hover:bg-blue-600 transition-all text-sm uppercase tracking-[0.3em] shadow-2xl">
+                            WhatsApp Reserve
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Online Blitz -->
+                <div class="relative group reveal" style="transition-delay: 0.2s;">
+                    <div class="absolute -inset-1 bg-gradient-to-r from-blue-600 to-blue-400 rounded-[5rem] blur opacity-25 group-hover:opacity-100 transition duration-1000"></div>
+                    <div class="relative bg-white border border-blue-50 rounded-[5rem] p-10 md:p-16 h-full flex flex-col shadow-2xl transition-all group-hover:translate-y-[-10px]">
+                        <div class="flex flex-col md:flex-row justify-between items-start gap-8 mb-14">
+                            <div class="space-y-4">
+                                <h4 class="text-5xl font-black text-slate-900 mb-2 italic uppercase tracking-tighter">Online <span class="text-blue-600 text-gradient-gold italic">Blitz</span></h4>
+                                <div class="inline-flex items-center gap-3 bg-green-100 text-green-700 px-6 py-2 rounded-full text-[11px] font-black uppercase tracking-widest">
+                                    New App Server Live
+                                </div>
+                            </div>
+                            <div class="text-left md:text-right">
+                                <p class="text-[11px] font-bold text-blue-400 uppercase tracking-[0.4em] mb-2">Early Bird Access</p>
+                                <div class="flex items-center gap-4">
+                                    <p class="text-6xl font-black text-slate-950 italic tracking-tighter">₹499</p>
+                                    <p class="text-2xl text-slate-300 line-through font-bold">₹999</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-50 p-10 rounded-[3rem] mb-12 border border-slate-100">
+                            <h5 class="text-blue-600 font-black text-[11px] uppercase tracking-[0.3em] mb-4 italic">Tech Update • 100% Resolved:</h5>
+                            <p class="text-sm leading-relaxed text-slate-600 font-medium">
+                                "We have completely migrated our app to high-speed cloud clusters. All previous buffering and login issues are history. First 100 students only."
+                            </p>
+                        </div>
+
+                        <div class="space-y-6 mb-16 flex-grow">
+                            <div class="flex items-start gap-6 group/item">
+                                <div class="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center text-white text-[12px] font-black flex-shrink-0 mt-1 transition-transform group-hover/item:scale-110">1</div>
+                                <p class="text-lg font-bold text-slate-800 leading-tight">High-Yield Video modules (HD) with 2X speed support.</p>
+                            </div>
+                            <div class="flex items-start gap-6 group/item">
+                                <div class="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center text-white text-[12px] font-black flex-shrink-0 mt-1 transition-transform group-hover/item:scale-110">2</div>
+                                <p class="text-lg font-bold text-slate-800 leading-tight">Chapter-wise PDF Notes optimized for quick screen-reading.</p>
+                            </div>
+                            <div class="flex items-start gap-6 group/item">
+                                <div class="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center text-white text-[12px] font-black flex-shrink-0 mt-1 transition-transform group-hover/item:scale-110">3</div>
+                                <p class="text-lg font-bold text-slate-800 leading-tight">Valid on Android, iOS, and Web-browser interface.</p>
+                            </div>
+                        </div>
+
+                        <a href="https://classplusapp.com/w/whitecoat-achievers-bxjnby/wlp/course-bxjnby-1773777068187" 
+                           class="block w-full text-center bg-blue-600 text-white font-black py-7 rounded-[2.5rem] hover:bg-slate-950 transition-all text-sm uppercase tracking-[0.3em] shadow-2xl">
+                            Enroll Instantly
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-32 px-6 bg-white">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-4xl font-black text-center mb-20 uppercase italic serif-font">The Doubts Section</h2>
+            <div class="space-y-6">
+                <details class="bg-slate-50 rounded-[2.5rem] p-10 border border-slate-100 cursor-pointer group transition-all open:bg-blue-50">
+                    <summary class="font-bold text-xl list-none flex justify-between items-center group-open:text-blue-600 transition-colors uppercase tracking-tighter">
+                        Can an "average" student really crack NEET?
+                        <span class="text-3xl transition-transform group-open:rotate-45">+</span>
+                    </summary>
+                    <p class="mt-8 text-slate-600 text-lg leading-relaxed font-light">
+                        Cracking NEET isn't about IQ; it's about <span class="text-blue-600 font-bold">pattern recognition</span>. Dr. Sanath teaches you exactly what patterns NTA follows. When you stop studying everything and start studying the right things, your score jumps 200+ marks in weeks.
+                    </p>
+                </details>
+                <details class="bg-slate-50 rounded-[2.5rem] p-10 border border-slate-100 cursor-pointer group transition-all open:bg-blue-50">
+                    <summary class="font-bold text-xl list-none flex justify-between items-center group-open:text-blue-600 transition-colors uppercase tracking-tighter">
+                        What if I missed the first few days?
+                        <span class="text-3xl transition-transform group-open:rotate-45">+</span>
+                    </summary>
+                    <p class="mt-8 text-slate-600 text-lg leading-relaxed font-light">
+                        Every lecture is recorded and archived immediately. You can start your 15-day Blitz anytime from March 18 onwards. The system is designed for self-paced intense study.
+                    </p>
+                </details>
+                <details class="bg-slate-50 rounded-[2.5rem] p-10 border border-slate-100 cursor-pointer group transition-all open:bg-blue-50">
+                    <summary class="font-bold text-xl list-none flex justify-between items-center group-open:text-blue-600 transition-colors uppercase tracking-tighter">
+                        How is the fee so affordable?
+                        <span class="text-3xl transition-transform group-open:rotate-45">+</span>
+                    </summary>
+                    <p class="mt-8 text-slate-600 text-lg leading-relaxed font-light">
+                        We don't spend millions on celebrity endorsements or billboards. Our growth is word-of-mouth. We pass those savings directly to you—the students who need them most.
+                    </p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA Footer -->
+    <footer class="bg-slate-950 text-white py-32 px-6 relative overflow-hidden">
+        <div class="absolute bottom-0 left-0 w-full h-1/2 bg-blue-600/10 blur-[200px] pointer-events-none"></div>
+        
+        <div class="max-w-7xl mx-auto relative z-10 text-center reveal">
+            <div class="mb-16 inline-flex items-center gap-4 text-yellow-400 font-black uppercase text-xs tracking-[0.4em]">
+                <div class="w-12 h-px bg-yellow-400/30"></div>
+                Join the Mission
+                <div class="w-12 h-px bg-yellow-400/30"></div>
+            </div>
+            <h2 class="text-5xl md:text-9xl font-black mb-16 leading-none tracking-tighter uppercase italic">
+                Earn the <br> <span class="text-gradient-gold serif-font">Whitecoat.</span>
+            </h2>
+            <p class="text-2xl text-slate-400 mb-20 max-w-3xl mx-auto font-light">
+                Don't let another year slip away. Join the family that values your hard work over your current rank.
+            </p>
+            
+            <div class="grid md:grid-cols-3 gap-8 mb-32 text-left">
+                <div class="p-12 glass rounded-[3rem] group hover:border-blue-500/50 transition-all">
+                    <h5 class="text-blue-400 font-bold uppercase tracking-[0.4em] text-[10px] mb-6">WhatsApp Support</h5>
+                    <p class="text-3xl font-black mb-4 tracking-tighter italic">+91 70024 81990</p>
+                    <a href="https://wa.me/917002481990" class="text-white/40 group-hover:text-blue-400 font-bold uppercase text-[9px] tracking-[0.3em] transition-all">Chat Now &rarr;</a>
+                </div>
+                <div class="p-12 glass rounded-[3rem] group hover:border-blue-500/50 transition-all">
+                    <h5 class="text-yellow-400 font-bold uppercase tracking-[0.4em] text-[10px] mb-6">Platform Access</h5>
+                    <p class="text-3xl font-black mb-4 tracking-tighter italic">Whitecoat App</p>
+                    <a href="https://clpcarroll.page.link/7ksT" class="text-white/40 group-hover:text-yellow-400 font-bold uppercase text-[9px] tracking-[0.3em] transition-all">Download App &rarr;</a>
+                </div>
+                <div class="p-12 glass rounded-[3rem] flex flex-col justify-center">
+                    <p class="text-[11px] font-bold text-slate-500 uppercase tracking-widest leading-relaxed">
+                        Dedicated to the forgotten majority of NEET aspirants. Mentored by Dr. Sanath Waquar.
+                    </p>
+                </div>
+            </div>
+
+            <div class="pt-16 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-10 text-[10px] font-black uppercase tracking-[0.5em] text-slate-600">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 bg-blue-600 rounded flex items-center justify-center text-white">W</div>
+                    <div class="flex flex-col">
+                        <p>&copy; 2026 Whitecoat Achievers</p>
+                        <p class="text-[8px] tracking-widest">Hotline: +91 70024 81990</p>
+                    </div>
+                </div>
+                <div class="flex gap-12">
+                    <a href="#" class="hover:text-white transition-colors">Privacy</a>
+                    <a href="#" class="hover:text-white transition-colors">Terms</a>
+                    <a href="#" class="hover:text-white transition-colors">YouTube</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        function toggleMenu() {
+            const nav = document.getElementById('mobile-nav');
+            nav.classList.toggle('hidden');
+        }
+
+        // Scroll Observer for Reveal Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal, .stagger-reveal').forEach(el => observer.observe(el));
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('main-nav');
+            if (window.scrollY > 80) {
+                nav.classList.add('py-3');
+                nav.classList.remove('py-6');
+            } else {
+                nav.classList.add('py-6');
+                nav.classList.remove('py-3');
+            }
+        });
+    </script>
+
+</body>
+</html>
